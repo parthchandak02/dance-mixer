@@ -1,0 +1,6 @@
+.consent { max-width: 440px; padding-top: 48px; }
+.consent h1 { margin-bottom: 16px; }
+.consent p { margin-bottom: 16px; }
+.consent .row { display: flex; gap: 12px; margin-top: 8px; }
+.btn-line { border-color: var(--line); background: none; color: var(--ink); }
+.bad { color: var(--danger); }

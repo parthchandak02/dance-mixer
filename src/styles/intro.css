@@ -1,0 +1,27 @@
+/* Entry intro sheet. Tokens only. */
+.in-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent-soft, var(--hover)); color: var(--accent-ink); }
+.in-lead { color: var(--muted); font-size: 15px; }
+.in-h { display: flex; align-items: baseline; gap: 8px; margin: 0 0 8px; font-size: 13px; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.in-count { font-weight: 500; letter-spacing: 0; text-transform: none; }
+.in-empty { color: var(--muted); }
+.in-songs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.in-song {
+  width: 100%; min-height: 60px; display: flex; align-items: center; gap: 12px; padding: 8px 12px 8px 8px; text-align: left;
+  border: 1.5px solid var(--line); border-radius: 14px; background: none;
+}
+.in-song:hover:not(:disabled) { background: var(--hover); }
+.in-song.is-on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.in-song-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.in-song-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.in-song-meta { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.in-tick {
+  flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  border: 1.5px solid var(--line-strong); font-size: 14px; font-weight: 700;
+}
+.in-song.is-on .in-tick { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.in-lengths { display: flex; gap: 8px; }
+.in-len { flex: 1; min-height: 44px; border-radius: 999px; border: 1.5px solid var(--line); background: none; font-weight: 600; font-variant-numeric: tabular-nums; }
+.in-len.is-on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent-ink); }
+.in-foot { display: flex; gap: 8px; }
+.in-foot .btn { flex: 1; min-height: 48px; }
+.in-foot .btn-main { flex: 2; }

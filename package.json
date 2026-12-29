@@ -1,0 +1,26 @@
+{
+  "name": "mixer",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "start": "bash scripts/start.sh",
+    "test": "node --test \"server/*.test.mjs\""
+  },
+  "dependencies": {
+    "@breezystack/lamejs": "^1.2.7",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "soundtouchjs": "^0.3.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
+  }
+}

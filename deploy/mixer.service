@@ -1,0 +1,22 @@
+# systemd example. Change User and the two paths, then: sudo cp deploy/mixer.service /etc/systemd/system/
+[Unit]
+Description=Mixer
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=mixer
+WorkingDirectory=/opt/mixer
+ExecStart=/opt/mixer/scripts/start.sh
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/opt/mixer/data
+Environment=HOME=/opt/mixer/data
+Environment=XDG_CACHE_HOME=/opt/mixer/data/.cache
+Environment=NUMBA_CACHE_DIR=/opt/mixer/data/.cache/numba
+
+[Install]
+WantedBy=multi-user.target

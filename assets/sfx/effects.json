@@ -1,0 +1,47 @@
+[
+ {
+  "id": "fxWhooshA",
+  "name": "Whoosh",
+  "length": 1.3
+ },
+ {
+  "id": "fxRiserAA",
+  "name": "Riser (build up)",
+  "length": 4.0
+ },
+ {
+  "id": "fxDownLftr",
+  "name": "Drop down",
+  "length": 2.6
+ },
+ {
+  "id": "fxBoomAAA",
+  "name": "Boom",
+  "length": 2.2
+ },
+ {
+  "id": "fxCrashAA",
+  "name": "Cymbal crash",
+  "length": 3.2
+ },
+ {
+  "id": "fxDrumRoll",
+  "name": "Drum roll",
+  "length": 2.8
+ },
+ {
+  "id": "fxAirHorn",
+  "name": "Air horn",
+  "length": 1.21
+ },
+ {
+  "id": "fxClapsAA",
+  "name": "Four claps",
+  "length": 2.3
+ },
+ {
+  "id": "fxTapeStop",
+  "name": "Record stop",
+  "length": 1.4
+ }
+]

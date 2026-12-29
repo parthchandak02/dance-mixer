@@ -1,0 +1,41 @@
+/* Design tokens: the only place raw colours live. Dark is the main look; light keeps the same structure.
+   Old names (--bg, --panel, --ink, --muted, --line, --accent...) stay so every screen picks these up. */
+:root {
+  color-scheme: light;
+  --bg: #f5f3f0; --panel: #fbfaf8; --surface: #ffffff; --raised: #ffffff; --hover: #efebe6; --sunk: #ece8e3;
+  --lane: #efebe6; --lane-alt: #e7e2dc;
+  --line: #e3ddd6; --line-strong: #cfc7be;
+  --ink: #1a1714; --ink-2: #5c554e; --ink-3: #736b62; --muted: var(--ink-2);
+  --accent: #ee5f1c; --accent-hover: #f26f30; --accent-ink: #b33a08; --on-accent: #1a0e07;
+  --accent-soft: #fde3d4; --accent-grad: linear-gradient(135deg, #ff8a4c, #ee5f1c);
+  --danger: #c92a2a; --danger-soft: #fde8e8; --ok: #2b8a3e; --ok-soft: #e3f3e7; --warn-soft: #fff3d6;
+  --shadow-1: 0 1px 2px rgba(40, 25, 10, .06), 0 1px 1px rgba(40, 25, 10, .04);
+  --shadow-2: 0 8px 24px rgba(40, 25, 10, .10), 0 2px 6px rgba(40, 25, 10, .06);
+  --shadow-3: 0 24px 60px rgba(40, 25, 10, .18);
+  --scrim: rgba(20, 14, 8, .38);
+  --song-1: #2f9e93; --song-2: #3a86d1; --song-3: #7466d6; --song-4: #c25a95; --song-5: #6f9a33; --song-6: #c4911b; --song-7: #2a9bc2; --song-8: #9b7b55;
+  --ring: 0 0 0 3px color-mix(in srgb, var(--accent) 40%, transparent);
+  --r1: 8px; --r2: 12px; --r3: 20px; --r4: 28px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --t-title: 28px; --t-h2: 17px; --t-card: 15px; --t-body: 14px; --t-btn: 14px; --t-meta: 12px;
+  font-family: var(--font);
+}
+@media (max-width: 640px) { :root { --t-title: 24px; } }
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d0c0b; --panel: #131211; --surface: #1b1918; --raised: #24211f; --hover: #2c2926; --sunk: #100f0e;
+    --lane: #161514; --lane-alt: #1a1817;
+    --line: #2a2724; --line-strong: #3a3632;
+    --ink: #f3efea; --ink-2: #b0a9a1; --ink-3: #847c73; --muted: var(--ink-2);
+    --accent: #ff7a3d; --accent-hover: #ff9160; --accent-ink: #ff9a6b; --on-accent: #1a0e07;
+    --accent-soft: rgba(255, 122, 61, .14); --accent-grad: linear-gradient(135deg, #ff9a5c, #ff6a2b);
+    --danger: #ef5a5a; --danger-soft: rgba(239, 90, 90, .14); --ok: #4cc38a; --ok-soft: rgba(76, 195, 138, .14); --warn-soft: rgba(224, 184, 74, .14);
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, .4);
+    --shadow-2: 0 10px 30px rgba(0, 0, 0, .45), 0 2px 6px rgba(0, 0, 0, .3);
+    --shadow-3: 0 30px 80px rgba(0, 0, 0, .6);
+    --scrim: rgba(0, 0, 0, .55);
+    --song-1: #4fb6ac; --song-2: #5ea8e8; --song-3: #8f84e8; --song-4: #d97bb0; --song-5: #9fc65c; --song-6: #e0b84a; --song-7: #6cc3e0; --song-8: #c0a483;
+  }
+}

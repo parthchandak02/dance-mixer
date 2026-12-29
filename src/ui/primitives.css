@@ -1,0 +1,77 @@
+/* Shared primitives used by every screen. */
+.cover { display: block; flex: none; object-fit: cover; background: var(--raised); }
+.cover-blank { display: grid; place-items: center; overflow: hidden; color: rgba(255, 255, 255, .92); }
+.cover-blank { position: relative; }
+.cover-blank::after { content: ""; position: absolute; inset: 0; background: radial-gradient(90% 70% at 25% 15%, rgba(255, 255, 255, .22), transparent 60%); pointer-events: none; }
+.cover-wave { width: 70%; height: 70%; fill: rgba(255, 255, 255, .78); filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .25)); }
+.mosaic { display: grid; overflow: hidden; background: var(--raised); flex: none; aspect-ratio: 1; }
+.mosaic-4 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.mosaic-1 { grid-template-columns: 1fr; }
+.mosaic-2 { grid-template-columns: 1fr 1fr; }
+.mosaic-3 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.mosaic-3 > :first-child { grid-row: span 2; }
+.mosaic .cover { width: 100% !important; height: 100% !important; }
+.mosaic-empty { display: grid; place-items: center; color: var(--ink-3); background: linear-gradient(160deg, var(--raised), var(--surface)); }
+
+.chip { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 9px; border-radius: 999px;
+  font-size: var(--t-meta); font-weight: 600; background: var(--hover); color: var(--ink-2); white-space: nowrap; }
+.chip-accent { background: var(--accent-soft); color: var(--accent-ink); }
+.chip-ok { background: var(--ok-soft); color: var(--ok); }
+.chip svg { width: 13px; height: 13px; }
+.tags { font-variant-numeric: tabular-nums; font-size: var(--t-meta); color: var(--ink-3); letter-spacing: .01em; }
+
+/* App navigation: a top bar on desktop, a bottom tab bar on phones. */
+.appnav { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 24px; height: 60px; padding: 0 24px;
+  background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border-bottom: 1px solid var(--line); }
+.appnav-brand { display: flex; align-items: center; gap: 10px; font-weight: 750; font-size: 17px; letter-spacing: -.01em; color: var(--ink); text-decoration: none; }
+.appnav-mark { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; background: var(--accent-grad); color: var(--on-accent); }
+.appnav-tabs { display: flex; gap: 4px; }
+.appnav-tab { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 999px; color: var(--ink-2);
+  text-decoration: none; font-weight: 600; font-size: 14px; }
+.appnav-tab:hover { color: var(--ink); background: var(--hover); }
+.appnav-tab[aria-current="page"] { color: var(--ink); background: var(--raised); box-shadow: var(--shadow-1); }
+.appnav-tab[aria-current="page"] svg { color: var(--accent); }
+@media (max-width: 720px) {
+  .appnav { position: fixed; top: auto; bottom: 0; left: 0; right: 0; height: calc(64px + env(safe-area-inset-bottom)); padding: 0 0 env(safe-area-inset-bottom);
+    border-bottom: 0; border-top: 1px solid var(--line); justify-content: center; }
+  .appnav-brand { display: none; }
+  .appnav-tabs { flex: 1; justify-content: space-around; }
+  .appnav-tab { flex-direction: column; gap: 3px; height: 56px; min-width: 88px; justify-content: center; font-size: 12px; background: none !important; box-shadow: none !important; }
+  .appnav-tab svg { width: 24px; height: 24px; }
+  .has-appnav { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+}
+
+/* Blend: where one song runs into the next. Same look in the editor and the Claude mix view. */
+.blend-band { position: absolute; z-index: 6; overflow: visible;
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--accent) 55%, transparent) 0 1.5px, transparent 1.5px 8px),
+    color-mix(in srgb, var(--accent) 14%, transparent);
+  border-left: 1.5px solid var(--accent); border-right: 1.5px solid var(--accent); }
+@media (prefers-color-scheme: dark) { .blend-band { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--accent) 34%, transparent) 0 1.5px, transparent 1.5px 8px),
+    color-mix(in srgb, var(--accent) 10%, transparent); } }
+.blend-badge { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 3px 8px; border-radius: 999px;
+  background: var(--accent); color: var(--on-accent); font-size: 12px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums;
+  box-shadow: var(--shadow-1); }
+
+/* Blend row (src/ui/BlendRow.tsx): crossfade mark, "A into B", where it starts, length pill, play. Editor and Claude mix view. */
+.blend-row { position: relative; display: flex; align-items: center; gap: 4px; padding: 0 8px 0 0; border-radius: var(--r2);
+  background: var(--surface); border: 1px solid var(--line); transition: border-color 150ms var(--ease), background-color 150ms var(--ease); }
+.blend-row:hover { border-color: var(--line-strong); }
+.blend-row-on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
+.blend-row-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 6px 8px 12px;
+  border: 0; border-radius: var(--r2); background: none; color: var(--ink); text-align: left; font: inherit; cursor: pointer; }
+.blend-mark { flex: none; }
+.blend-row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.blend-row-names { min-width: 0; font-size: 14px; font-weight: 600; line-height: 1.3; overflow: hidden;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.blend-row-into { color: var(--ink-3); font-weight: 500; }
+.blend-row-meta { font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.blend-row-len { flex: none; padding: 3px 8px; border-radius: 999px; background: var(--accent); color: var(--on-accent);
+  font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; box-shadow: var(--shadow-1); }
+.blend-row-play { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--hover); color: var(--ink); cursor: pointer; transition: background-color 150ms var(--ease), color 150ms var(--ease); }
+.blend-row-play:hover { background: var(--line-strong); }
+.blend-row-playing { background: var(--accent); color: var(--on-accent); }
+.blend-row-playing:hover { background: var(--accent-hover); }
+.blend-row-main:focus-visible, .blend-row-play:focus-visible { outline: none; box-shadow: var(--ring); }
+@media (prefers-reduced-motion: no-preference) { .blend-row-play:active, .blend-row-main:active { transform: scale(.98); } }
